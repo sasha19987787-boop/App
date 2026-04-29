@@ -1,0 +1,48 @@
+<div class="show-card">
+  <h2 class="show-title">Brand Details</h2>
+
+  <div class="show-info">
+    <div class="show-row">
+      <span class="label">Brand Name:</span>
+      <span class="value"><%= @brand.name %></span>
+    </div>
+    <div class="show-row">
+      <span class="label">Owner:</span>
+      <span class="value"><%= @brand.owner %></span>
+    </div>
+  </div>
+
+  <h3 class="section-title">Products by this Brand</h3>
+  <table class="mini-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th class="text-right">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if @brand.products.any? %>
+        <% @brand.products.each do |product| %>
+          <tr>
+            <td><%= product.name %></td>
+            <td>
+              <%= link_to 'Show', product_path(product), class: 'small-link' %>
+            </td>
+          </tr>
+        <% end %>
+      <% else %>
+        <tr>
+          <td colspan="2" class="empty-msg">No products found for this brand.</td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <div class="show-actions">
+    <%= link_to 'Edit Brand', edit_brand_path(@brand), class: 'btn-edit' %>
+            <%= link_to_if @brand.products.nil?, 'Delete', brand_path(@brand), 
+                        data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' }, 
+                        class: 'link-delete' %>
+    <%= link_to 'Back to List', brands_path, class: 'btn-back' %>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+<% if pagy.next %>
+  <div data-controller="pagination">
+    <%= link_to "Load More", 
+                brands_path(page: pagy.next), 
+                data: { 
+                  turbo_stream: true,
+                  pagination_target: "button",
+                  action: "scroll@window->pagination#checkScroll" 
+                }, 
+                class: "btn-load-more" %>
+  </div>
+<% end %>

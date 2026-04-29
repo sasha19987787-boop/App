@@ -1,0 +1,20 @@
+<div class="simple-form-card">
+  <%= form_with(model: @product, local: true) do |f| %>
+    <div class="field">
+      <%= f.label :name, "Product Name" %><br>
+      <%= f.text_field :name, class: "input-field" %>
+    </div>
+
+    <div class="field">
+      <%= f.label :brand_id, "Select Brand" %><br>
+      <%= f.collection_select :brand_id, Brand.all, :id, :name, 
+                             { prompt: "Choose a brand..." }, 
+                             { class: "input-field" } %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "Save Product", class: "btn-save" %>
+      <%= link_to 'Cancel', products_path, class: "btn-cancel" %>
+    </div>
+  <% end %>
+</div>

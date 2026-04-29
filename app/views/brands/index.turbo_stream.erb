@@ -1,0 +1,11 @@
+<%= turbo_stream.append "brands_rows" do %>
+  <% @brands.each do |brand| %>
+    <%= render partial: "brand_row", locals: { brand: brand } %>
+  <% end %>
+<% end %>
+
+<%= turbo_stream.replace "pagination_container" do %>
+  <div id="pagination_container" class="text-center">
+    <%= render partial: "next_page_link", locals: { pagy: @pagy } %>
+  </div>
+<% end %>

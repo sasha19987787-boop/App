@@ -1,0 +1,24 @@
+<div class="show-card">
+  <h2 class="show-title">Product Details</h2>
+
+  <div class="show-row">
+    <span class="label">Product Name:</span>
+    <span class="value"><%= @product.name %></span>
+  </div>
+
+  <div class="show-row">
+    <span class="label">Brand:</span>
+    <span class="value"><%= @product.brand.name %></span>
+  </div>
+
+  <div class="show-actions">
+    <%= link_to 'Edit', edit_product_path(@product), class: 'btn-edit' %>
+    
+    <%# Кнопка удаления %>
+    <%= link_to 'Delete', product_path(@product), 
+                data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' }, 
+                class: 'btn-delete' %>
+                
+    <%= link_to 'Back to List', products_path, class: 'btn-back' %>
+  </div>
+</div>

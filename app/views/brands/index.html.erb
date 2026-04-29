@@ -1,0 +1,23 @@
+<div class="container">
+  <h1>Brands List</h1>
+
+  <div class="table-responsive">
+    <table class="brands-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Owner</th>
+          <th class="text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="brands_rows">
+        <% @brands.each do |brand| %>
+          <%= render partial: "brand_row", locals: { brand: brand } %>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <div id="pagination_container" class="pagination-footer">
+    <%= render partial: "next_page_link", locals: { pagy: @pagy } %>
+  </div>
+</div>
